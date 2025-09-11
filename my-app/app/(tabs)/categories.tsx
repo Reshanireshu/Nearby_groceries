@@ -9,8 +9,8 @@ import {
   Image,
   SafeAreaView,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { Ionicons, FontAwesome } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 const offerImages = [
   require('@/assets/images/vegetable.jpg'),
@@ -25,10 +25,12 @@ const categoryData = [
   {
     title: 'Vegetables & Green Leaves',
     image: require('@/assets/images/vegetable.jpg'),
+    route: '/vegetable',
   },
   {
     title: 'Fruits',
     image: require('@/assets/images/fruity.jpg'),
+    route: '/fruits',
   },
   {
     title: 'Meat',
@@ -52,32 +54,35 @@ const categoryData = [
   },
 ];
 
-export default function HomeScreen() {
+export default function CategoriesScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
-     
+      {/* Header */}
       <View style={styles.header}>
-        <Icon name="person-circle-outline" size={45} color="#556B2F" />
+        <Ionicons name="person-circle-outline" size={45} color="#556B2F" />
         <View style={{ marginLeft: 8, flex: 1 }}>
           <Text style={styles.deliveryText}>DELIVERY IN 8 minutes</Text>
-          <Text style={styles.address}>Airport Road, Meenambakkam, Chennai   <FontAwesome name="caret-down" size={16} color="black" /></Text>
-          
+          <Text style={styles.address}>
+            Airport Road, Meenambakkam, Chennai{' '}
+            <FontAwesome name="caret-down" size={16} color="black" />
+          </Text>
         </View>
-        
       </View>
 
-     
+      {/* Search Bar */}
       <View style={styles.searchBar}>
         <TextInput
           placeholder="Search"
           style={styles.searchInput}
           placeholderTextColor="#aaa"
         />
-        <Icon name="search" size={22} color="white" />
+        <Ionicons name="search" size={22} color="white" />
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false}>
-        
+        {/* Offer Zone */}
         <Text style={styles.sectionTitle}>Offer Zone</Text>
         <ScrollView
           horizontal
@@ -92,10 +97,18 @@ export default function HomeScreen() {
           ))}
         </ScrollView>
 
-        
+        {/* Categories */}
         <Text style={styles.sectionTitle}>All Category</Text>
         {categoryData.map((item, idx) => (
-          <View key={idx} style={styles.categoryCard}>
+          <TouchableOpacity
+            key={idx}
+            style={styles.categoryCard}
+            onPress={() => {
+              if (item.route) {
+                router.push(item.route);
+              }
+            }}
+          >
             <Image source={item.image} style={styles.categoryImage} />
             <View style={styles.categoryInfo}>
               <Text style={styles.categoryTitle}>{item.title}</Text>
@@ -103,21 +116,25 @@ export default function HomeScreen() {
                 <Text style={styles.buyText}>Buy now</Text>
               </TouchableOpacity>
             </View>
-          </View>
+          </TouchableOpacity>
         ))}
       </ScrollView>
 
-     
+      {/* Bottom Nav */}
       <View style={styles.bottomNav}>
         {[
-          { name: 'home', icon: 'home' },
-          { name: 'category', icon: 'grid-outline' },
-          { name: 'my cart', icon: 'cart-outline' },
-          { name: 'user', icon: 'person-outline' },
-          { name: 'more', icon: 'ellipsis-horizontal' },
+          { name: 'home', icon: 'home', route: '/' },
+          { name: 'category', icon: 'grid-outline', route: '/categories' },
+          { name: 'my cart', icon: 'cart-outline', route: '/lasttomato' }, // ✅ fixed
+          { name: 'user', icon: 'person-outline', route: '/profile' },
+          { name: 'more', icon: 'ellipsis-horizontal', route: '/more' },
         ].map((item, index) => (
-          <TouchableOpacity key={index} style={styles.navItem}>
-            <Icon name={item.icon} size={22} color="white" />
+          <TouchableOpacity
+            key={index}
+            style={styles.navItem}
+            onPress={() => router.push(item.route)}
+          >
+            <Ionicons name={item.icon} size={22} color="white" />
             <Text style={styles.navText}>{item.name}</Text>
           </TouchableOpacity>
         ))}
@@ -135,14 +152,13 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     backgroundColor: '#fff',
     elevation: 3,
-    marginTop:50
+    marginTop: 50,
   },
   deliveryText: {
     color: '#556B2F',
     fontWeight: 'bold',
     fontSize: 12,
-    marginTop:10
-    
+    marginTop: 10,
   },
   address: {
     fontSize: 10,
@@ -246,7 +262,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 4,
     textTransform: 'capitalize',
-    color:'black',
-
+    color: 'black',
   },
 });

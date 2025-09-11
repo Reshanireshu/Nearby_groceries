@@ -7,8 +7,11 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
+import { useRouter } from 'expo-router';  // 👈 useRouter import
 
-export default function HomeScreen({ navigation }) {
+export default function HomeScreen() {
+  const router = useRouter();  // 👈 hook init
+
   return (
     <ImageBackground
       source={require('@/assets/images/background.jpg')}
@@ -27,12 +30,13 @@ export default function HomeScreen({ navigation }) {
           <Text style={styles.italicBold}>freshness on your doorstep</Text>
         </Text>
         <Text style={styles.paragraph}>
-          Congratulations for choosing us for a better grocery shopping experience. We not only offer the best products — we also deliver them to you!
+          Congratulations for choosing us for a better grocery shopping experience. 
+          We not only offer the best products — we also deliver them to you!
         </Text>
 
         <TouchableOpacity
           style={styles.button}
-          onPress={() => navigation.navigate('Explore')}
+          onPress={() => router.push('/Explore')}   
         >
           <Text style={styles.arrow}>➔</Text>
         </TouchableOpacity>
@@ -42,9 +46,7 @@ export default function HomeScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   headerImage: {
     height: 280,
     width: '110%',
@@ -54,36 +56,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginLeft: -20,
   },
-  content: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: 30,
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: 'white',
-    marginTop: 10,
-    textAlign: 'center',
-  },
-  tagline: {
-    fontSize: 18,
-    marginTop: -6,
-    color: 'black',
-    textAlign: 'center',
-  },
-  italicBold: {
-    fontWeight: 'bold',
-    fontStyle: 'italic',
-  },
-  paragraph: {
-    marginTop: 15,
-    fontSize: 15,
-    textAlign: 'center',
-    color: 'black',
-    paddingHorizontal: 10,
-  },
+  content: { flex: 1, paddingHorizontal: 20, paddingTop: 30, alignItems: 'center' },
+  title: { fontSize: 48, fontWeight: 'bold', color: 'white', marginTop: 10, textAlign: 'center' },
+  tagline: { fontSize: 18, marginTop: -6, color: 'black', textAlign: 'center' },
+  italicBold: { fontWeight: 'bold', fontStyle: 'italic' },
+  paragraph: { marginTop: 15, fontSize: 15, textAlign: 'center', color: 'black', paddingHorizontal: 10 },
   button: {
     marginTop: 60,
     backgroundColor: '#C7E62B',
@@ -95,8 +72,5 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: 'black',
   },
-  arrow: {
-    fontSize: 24,
-    fontWeight: 'bold',
-  },
+  arrow: { fontSize: 24, fontWeight: 'bold' },
 });

@@ -9,8 +9,9 @@ import {
   FlatList,
   SafeAreaView,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import { Ionicons, FontAwesome } from '@expo/vector-icons';
+
+import { useRouter } from 'expo-router';
 
 const products = [
   {
@@ -85,7 +86,7 @@ const products = [
     image: require('@/assets/images/beetroot.jpg'),
     liked: false,
   },
-   {
+  {
     id: '10',
     name: 'Brinjal',
     price: '₹39/500g',
@@ -96,26 +97,27 @@ const products = [
 ];
 
 export default function VegetableScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity>
-          <Icon name="arrow-back" size={24} color="black" />
+        <TouchableOpacity onPress={() => router.push('/categories')}>
+          <Ionicons name="arrow-back" size={24} color="black" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Vegetables</Text>
-        <View style={{ width: 24 }} /> {/* Placeholder for alignment */}
+        <View style={{ width: 24 }} /> {/* Spacer */}
       </View>
 
       {/* Search Bar */}
       <View style={styles.searchBar}>
-        
         <TextInput
           placeholder="search"
           placeholderTextColor="#aaa"
           style={styles.searchInput}
         />
-        <Icon name="search" size={20} color="white" />
+        <Ionicons name="search" size={20} color="white" />
       </View>
 
       {/* Product Grid */}
@@ -140,7 +142,7 @@ export default function VegetableScreen() {
             <Text style={styles.productName}>{item.name}</Text>
             <Text style={styles.price}>{item.price}</Text>
             <TouchableOpacity style={styles.cartIcon}>
-              <Icon name="cart-outline" size={20} color="white" />
+              <Ionicons name="cart-outline" size={20} color="white" />
             </TouchableOpacity>
           </View>
         )}
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     justifyContent: 'space-between',
-    marginTop:40
+    marginTop: 40,
   },
   headerTitle: {
     fontSize: 18,
@@ -188,7 +190,6 @@ const styles = StyleSheet.create({
     padding: 9,
     alignItems: 'center',
     position: 'relative',
-    
   },
   discountBadge: {
     backgroundColor: '#C7E62B',
@@ -197,16 +198,15 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 12,
     borderTopLeftRadius: 14,
     alignSelf: 'flex-start',
-    marginTop:-10,
-    marginLeft:-9,
-    height:33
-
+    marginTop: -10,
+    marginLeft: -9,
+    height: 33,
   },
   discountText: {
     fontWeight: 'bold',
     fontSize: 12,
     color: 'black',
-    marginTop:5
+    marginTop: 5,
   },
   productImage: {
     width: 220,

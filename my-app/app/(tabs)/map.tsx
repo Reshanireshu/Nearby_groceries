@@ -1,30 +1,39 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';   // ✅ expo-router
 
-export default function LocationInfoScreen({ navigation }) {
+export default function LocationInfoScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Icon name="arrow-back" size={28} color="black" />
+        <TouchableOpacity onPress={() => router.push('/currentlocation')}>
+          <Ionicons name="arrow-back" size={28} color="black" />
         </TouchableOpacity>
         <Text style={styles.title}>Location Information</Text>
-        <View style={{ width: 28 }} /> {/* To balance spacing */}
+        <View style={{ width: 28 }} /> {/* spacing balance */}
       </View>
 
-       <View style={styles.locationDetails}>
+      {/* Location Details */}
+      <View style={styles.locationDetails}>
         <Text style={styles.locationHeading}>Perimet</Text>
         <Text style={styles.locationSub}>Poongavanapuram, Chennai</Text>
       </View>
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('NextScreen')}>
-        
+
+      {/* Confirm Button */}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => router.push('/success')}   // ✅ go to success.tsx
+      >
         <Text style={styles.buttonText}>Confirm & Continue</Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -42,7 +51,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: '#C7E62B',
-    marginTop:40
+    marginTop: 40,
   },
   button: {
     backgroundColor: 'black',
@@ -55,10 +64,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
   },
-  text:{
-    color:'black'
-    
-  },
   locationDetails: {
     marginTop: 100,
     alignItems: 'center',
@@ -67,13 +72,13 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 'bold',
     color: 'black',
-    marginTop:350,
-    marginLeft:-250
+    marginTop: 350,
+    marginLeft: -250,
   },
   locationSub: {
     fontSize: 14,
     color: 'gray',
     marginTop: -2,
-    marginLeft:-140
+    marginLeft: -140,
   },
 });
