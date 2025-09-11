@@ -1,110 +1,204 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ImageBackground,
+  StatusBar,
+  Linking,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
-import { Collapsible } from '@/components/Collapsible';
-import { ExternalLink } from '@/components/ExternalLink';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
-import { IconSymbol } from '@/components/ui/IconSymbol';
+const OTPVerificationScreen = () => {
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [timer, setTimer] = useState(30);
+  const inputs = useRef<(TextInput | null)[]>([]);
+  const router = useRouter();
 
-export default function TabTwoScreen() {
+  useEffect(() => {
+    if (timer > 0) {
+      const interval = setInterval(() => setTimer((prev) => prev - 1), 1000);
+      return () => clearInterval(interval);
+    }
+  }, [timer]);
+
+  const handleOTPChange = (text: string, index: number) => {
+    if (text.length > 1) return;
+
+    const newOtp = [...otp];
+    newOtp[index] = text;
+    setOtp(newOtp);
+
+    if (text && index < otp.length - 1) {
+      inputs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleKeyPress = (e: any, index: number) => {
+    if (e.nativeEvent.key === 'Backspace' && !otp[index] && index > 0) {
+      inputs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleResend = () => {
+    setTimer(30);
+    console.log('OTP resent');
+  };
+
+  const handleContinue = () => {
+    const enteredOtp = otp.join('');
+    console.log('Entered OTP:', enteredOtp);
+    // OTP success ஆனா finishonboard pageக்கு போகும்
+    router.push('/finishonboard');
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Custom fonts">
-        <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
-          <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
-          </ThemedText>
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" />
+      <ImageBackground
+        source={require('@/assets/images/deliveryboy.jpg')}
+        style={styles.imageBackground}
+        resizeMode="cover"
+      >
+        <View style={styles.overlay} />
+        <View style={styles.headerContent}>
+          {/* Back Arrow */}
+          <TouchableOpacity onPress={() => router.push('/')}>
+            <Ionicons name="arrow-back" size={24} color="#fff" />
+          </TouchableOpacity>
+
+          <Text style={styles.partnerText}>PARTNER WITH SWIGGY!</Text>
+          <Text style={styles.heading}>Increase your online orders</Text>
+        </View>
+      </ImageBackground>
+
+      <View style={styles.formContainer}>
+        <Text style={styles.getStarted}>Enter OTP</Text>
+        <Text style={styles.inputLabel}>Enter OTP sent on number XXXXXX3890</Text>
+
+        <View style={styles.otpContainer}>
+          {otp.map((digit, index) => (
+            <TextInput
+              key={index}
+              ref={(ref) => (inputs.current[index] = ref)}
+              style={styles.otpInput}
+              keyboardType="numeric"
+              maxLength={1}
+              value={digit}
+              autoFocus={index === 0}
+              onChangeText={(text) => handleOTPChange(text, index)}
+              onKeyPress={(e) => handleKeyPress(e, index)}
+              returnKeyType="done"
+            />
+          ))}
+        </View>
+
+        <TouchableOpacity onPress={handleResend} disabled={timer > 0}>
+          <Text style={[styles.resendText, timer > 0 && { color: '#aaa' }]}>
+            {timer > 0
+              ? `Resend OTP (00:${timer < 10 ? `0${timer}` : timer})`
+              : 'Resend OTP'}
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[
+            styles.continueButton,
+            { backgroundColor: otp.every((d) => d) ? '#C7E62B' : '#ccc' },
+          ]}
+          onPress={handleContinue}
+          disabled={!otp.every((d) => d)}
+        >
+          <Text style={styles.continueButtonText}>Continue</Text>
+        </TouchableOpacity>
+
+        <Text style={styles.termsText}>
+          By logging in, I agree to Swiggy's{' '}
+          <Text
+            style={styles.linkText}
+            onPress={() => router.push('/terms&condition')}  
+          >
+            terms & conditions
+          </Text>
+        </Text>
+
+      </View>
+    </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  container: { flex: 1, backgroundColor: '#fff' },
+  imageBackground: { flex: 1.8, justifyContent: 'flex-end' },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.69)',
   },
-  titleContainer: {
+  headerContent: { padding: 20 },
+  partnerText: {
+    color: '#C7E62B',
+    fontSize: 10,
+    letterSpacing: 1,
+    marginTop: 20,
+    marginBottom: 30,
+  },
+  heading: {
+    color: '#fff',
+    fontSize: 27,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    letterSpacing: 2,
+    textShadowColor: 'black',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 6,
+  },
+  formContainer: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+    marginTop: -40,
+  },
+  getStarted: { fontSize: 20, fontWeight: 'bold', marginBottom: 8, color: '#000' },
+  inputLabel: { color: '#666', marginBottom: 16 },
+  otpContainer: {
     flexDirection: 'row',
-    gap: 8,
+    justifyContent: 'space-between',
+    marginBottom: 16,
   },
+  otpInput: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    width: 48,
+    height: 48,
+    textAlign: 'center',
+    fontSize: 18,
+    color: '#000',
+  },
+  resendText: {
+    textAlign: 'center',
+    color: '#C7E62B',
+    marginBottom: 16,
+    fontWeight: '500',
+  },
+  continueButton: {
+    borderRadius: 8,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  continueButtonText: {
+    color: '#000',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  termsText: { fontSize: 12, color: '#666', textAlign: 'center' },
+  linkText: { color: '#C7E62B', textDecorationLine: 'underline' },
 });
+
+export default OTPVerificationScreen;
